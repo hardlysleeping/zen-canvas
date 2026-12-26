@@ -1,151 +1,44 @@
-<div align="center">
-<picture>
-    <img src="./docs/assets/zen-black.svg" width="128px">
-</picture>
-</div>
-<h1 align="center">
-Zen Browser
-</h1>
+# Zen Canvas
 
-Experience tranquillity while browsing the web without people tracking you!
+A fork of [Zen Browser](https://github.com/zen-browser/desktop) that adds an opt-in **spatial
+tab canvas**: your open tabs are live pages laid out on an infinite plane, and the sidebar
+still works exactly as it does in Zen.
 
-- [Website](https://zen-browser.app)
-- [Download](https://zen-browser.app/download)
-- [Release Notes](https://zen-browser.app/release-notes/latest)
+## What Canvas mode is
 
-[![Downloads](https://img.shields.io/github/downloads/zen-browser/desktop/total.svg)](https://github.com/zen-browser/desktop/releases)
-[![Crowdin](https://badges.crowdin.net/zen-browser/localized.svg)](https://crowdin.com/project/zen-browser)
+- **Opt in per window** — *View → Canvas mode* enters it; normal browsing or the same command
+  leaves it, without reloading a page.
+- **Your real tabs, placed in space** — each tab is its own visible frame, a new tab opens to
+  the right of the focused one (then cascades), and clicking a frame selects that tab through
+  Zen's own tab manager.
+- **Pan and zoom on the background** — the wheel zooms, dragging empty space pans, and *Center
+  tab* returns to reading scale. A selection recenters the camera only when the page is less
+  than 60% visible.
+- **Opener branches and folders** — the tab map shows an opener's children in the next column,
+  a folder is one entry with its count, and *Enter* / the path navigate in and out without
+  touching Zen's sidebar folders.
+- **Native selection owns focus** — the sidebar keeps selecting real tabs, Essentials stay
+  native, and Canvas only decides where tabs appear and which part of the workspace is visible.
 
-[![Flathub](https://flathub.org/api/badge?locale=en)](https://flathub.org/apps/io.github.zen_browser.zen)
+All the behaviour lives in `src/zen/canvas/`, with three small hooks in the preloaded scripts,
+the jar and the assets document. Zen's tab, folder, session and split managers are not forked;
+the adapter (`zenAdapter.mjs`) takes changed APIs.
 
-[![Patreon](https://c5.patreon.com/external/logo/become_a_patron_button.png)](https://www.patreon.com/zen_browser)
+## Status
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/zen_browser)
+Source only, work in progress. The canvas code is on the local `canvas` branch (not yet built
+into a browser and not yet uploaded to this repository) and no browser build has been verified.
+The default branch carries Zen's upstream tree. Design and decisions: `docs/zen-canvas.md`,
+build environment and guards: `BUILD_NOTES.md`.
 
-# Compatibility
+## Checks
 
-Zen is currently built using firefox version `130.0`!
-
-- Check out the latest [release notes](https://zen-browser.app/release-notes)!
-
-# Performance
-
-Zen is built with performance in mind, and we have optimized the browser to be as fast as possible!
-
-- Checkout the latest [performance benchmarks](https://docs.zen-browser.app/benchmarks)!
-
-# Installation
-
-## Supported Operating Systems
-
-Zen is available for Linux, macOS, and Windows. You can download the latest version from the official website at [zen-browser.app](https://zen-browser.app/download), or from the [GitHub Releases](https://github.com/zen-browser/desktop/releases) page.
-
-### Windows
-
-#### Winget
-
-- Generic
-
-```
-winget install --id Zen-Team.Zen-Browser
+```sh
+npm run test:canvas                       # Node: place/zoom/focus map model
+python3 -B -m unittest discover -s tests  # build guards
 ```
 
-- Optimized
+## Upstream
 
-```
-winget install --id Zen-Team.Zen-Browser.Optimized
-```
-
-#### 
-
-### macOS
-
-- Requires macOS 10.15 or later
-- Available for ARM and Intel architectures
-
-You can also install Zen using Homebrew:
-
-```
-brew install --cask zen-browser
-```
-
-### Linux
-
-#### AppImage
-
-- `zsync` is required for the Update feature of the script below
-
-```
-bash <(curl https://updates.zen-browser.app/appimage.sh)
-```
-
-#### Flatpak
-```
-flatpak install flathub io.github.zen_browser.zen
-```
-
-To upgrade the browser to a newer version, use the embedded update functionality in `About Zen`.
-
-# Core Components
-
-Some components used by @zen-browser as an attempt to make firefox forks a better place. You can find them [here](https://github.com/zen-browser/components).
-
-## 🚀 Run Locally
-
-Clone the project
-
-```bash
-git clone https://github.com/zen-browser/desktop.git --recurse-submodules
-cd desktop
-```
-
-Install dependencies
-
-```bash
-npm i
-```
-
-Download and bootstrap the browser
-
-```
-npm run init
-```
-
-Start building the browser
-
-```
-npm run build
-```
-
-Finally, run the browser!
-
-```
-npm start
-```
-
-## Special Thanks
-
-- [IAmJafeth](https://github.com/IAmJafeth) (For sponsoring the domain)
-- [Donno 🐒](https://www.onnno.nl/) (For making the logo)
-- [ptr1337](https://github.com/ptr1337) (AUR Packages and optimization flags)
-- [nitro](https://github.com/n7itro) (For the amazing work on the browser)
-
-## Third Party Code
-
-Zen couldn't be in its current state without the help of these amazing projects!
-
-- Zen's default preferences are based on [BetterFox](https://github.com/yokoffing/Betterfox)
-
-## License
-
-[MPL LICENSE](./LICENSE)
-
-## Star History
-
-<a href="https://star-history.com/#zen-browser/desktop&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=zen-browser/desktop&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=zen-browser/desktop&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=zen-browser/desktop&type=Date" />
- </picture>
-</a>
+Zen Browser — [zen-browser.app](https://zen-browser.app) ·
+[desktop repository](https://github.com/zen-browser/desktop) · `upstream` remote fetches from it.
